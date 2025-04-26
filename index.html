@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Block 'n' Roll - Secure blockchain identity verification platform" />
+    <title>Block 'n' Roll - Blockchain Identity Verification</title>
+
+    <!-- Preload critical assets -->
+    <link rel="preload" href="/src/main.tsx" as="script" type="module" />
+    <link rel="preload" href="/src/App.tsx" as="script" type="module" />
+    <link rel="preload" href="/src/components/Auth.tsx" as="script" type="module" />
+
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://identityverification-93013.firebaseapp.com" crossorigin />
+
+    <!-- Add critical CSS inline -->
+    <style>
+      /* Critical CSS for initial render */
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      }
+      .bg-quantum-white {
+        background-color: #f8fafc;
+      }
+      .dark .bg-black-hole {
+        background-color: #0f172a;
+      }
+      .loading-spinner {
+        display: inline-block;
+        width: 50px;
+        height: 50px;
+        border: 3px solid rgba(0, 0, 0, 0.1);
+        border-radius: 50%;
+        border-top-color: #10b981;
+        animation: spin 1s ease-in-out infinite;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      #initial-loader {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        height: 100vh;
+        width: 100%;
+      }
+      #initial-loader p {
+        margin-top: 16px;
+        color: #64748b;
+      }
+    </style>
+  </head>
+  <body class="bg-quantum-white dark:bg-black-hole">
+    <div id="root">
+      <!-- Initial loading state -->
+      <div id="initial-loader">
+        <div class="loading-spinner"></div>
+        <p>Loading Block 'n' Roll...</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
